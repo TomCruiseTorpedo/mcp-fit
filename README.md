@@ -179,7 +179,7 @@ With it, credential paths (`~/.ssh`, `~/.aws`, `~/.npmrc`, …) are unreadable t
 Three things worth knowing:
 
 - **Presence is not proof.** A containment probe runs in the same wrapped context the server gets, and the posture reflects what that probe measured. A sandbox that is installed but silently degraded still reports `none`.
-- **`--live`** (the LLM-driven eval harness) is refused outright when containment is absent, so on a machine without the sandbox it will decline rather than hand a model an uncontained server.
+- **`--live`** is the opt-in for the LLM-driven eval harness. The CLI does not run the harness yet, so today `--live` only makes `scan` refuse when containment is absent: on a machine without the sandbox it declines rather than hand a model an uncontained server.
 - **Verified on macOS.** Linux additionally needs `bubblewrap` and `socat` from your package manager; Linux and Windows are not yet verified here. On any platform where the sandbox cannot start, mcp-fit falls back to the default path and says why. It does not pretend.
 
 ### Outbound destinations
@@ -214,7 +214,7 @@ mcp-fit --version
 | `--out <dir>` | `.` | Directory for emitted artifacts |
 | `--sse <url>` | — | SSE transport URL (instead of `-- cmd`) |
 | `--sandbox` | off | `scan`/`fix` only: wrap the scanned server in an OS sandbox through the optional `@anthropic-ai/sandbox-runtime` dependency. Enabling it never asserts containment; the self-test decides |
-| `--live` | off | `scan`/`fix` only: refused outright when the containment self-test finds no isolation (see [Sandboxing](#sandboxing-a-scanned-server---sandbox)) |
+| `--live` | off | `scan` only: the opt-in for the LLM-driven eval harness, which the CLI does not run yet; today it makes `scan` refuse when the containment self-test finds no isolation (see [Sandboxing](#sandboxing-a-scanned-server---sandbox)). `fix` ignores it |
 | `--url <url>` | — | `card` only: fetch a live Agent Card (explicit network opt-in; loopback and private destinations refused, so score a local agent via the file form) |
 | `--verify-keys <jwks.json>` | — | `card` only: verify signatures against a trusted JWKS (`crypto-pinned` tier) |
 | `--verify-jku` | off | `card` only: also fetch the header `jku` JWKS (`crypto-jku` tier; network opt-in) |
