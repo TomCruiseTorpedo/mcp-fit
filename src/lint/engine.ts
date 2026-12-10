@@ -167,7 +167,7 @@ export function lint(tools: readonly McpTool[]): LintResult {
     const assessable = DETERMINISTIC_AXES.has(axis);
     axisScores[axis] = {
       // Eval-only axes are not statically gradable → null deterministic score
-      // (populated later by --eval), so the badge is never inflated to a 10
+      // (populated later by the eval harness), so the badge is never inflated to a 10
       // for an axis static lint cannot actually measure.
       score: assessable ? axisScore(findings) : null,
       lineage: AXIS_LINEAGE[axis],

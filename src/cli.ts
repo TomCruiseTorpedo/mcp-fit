@@ -209,7 +209,7 @@ function renderScorecard(scorecard: Scorecard): string {
     const warnCnt = axisScore.findings.filter((f) => f.severity === 'warning').length;
     const findingStr =
       s === null
-        ? 'eval-only (run --eval)'
+        ? 'eval-only'
         : errCnt > 0 || warnCnt > 0
           ? `${errCnt}err ${warnCnt}warn`
           : 'clean';

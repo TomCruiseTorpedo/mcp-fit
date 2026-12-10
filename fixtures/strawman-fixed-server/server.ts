@@ -12,7 +12,7 @@
  * Pair with strawman-server to show a keyless red→green deterministic lint
  * delta (no API key): `mcp-fit scan` the strawman, then this, and compare the
  * LINT SCORE. (output-leanness / error-helpfulness / tool-selection-confusion
- * are eval-only axes — measured via `--eval`, not the deterministic badge.)
+ * are eval-only axes — measured by the eval harness, not the deterministic badge.)
  */
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";

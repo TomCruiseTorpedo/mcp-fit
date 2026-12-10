@@ -72,17 +72,17 @@ Expected output (lint only: the deterministic badge scores only the axes static 
 │  Axis                             Score   Grade Findings   │
 ├────────────────────────────────────────────────────────────┤
 │  namespacing                      9  /10  A     0err 1warn │
-│  tool-selection-confusion         —  /10  ·     eval-only (run --eval)│
+│  tool-selection-confusion         —  /10  ·     eval-only  │
 │  param-strictness                 1  /10  F     7err 0warn │
-│  output-leanness                  —  /10  ·     eval-only (run --eval)│
-│  error-helpfulness                —  /10  ·     eval-only (run --eval)│
+│  output-leanness                  —  /10  ·     eval-only  │
+│  error-helpfulness                —  /10  ·     eval-only  │
 ├────────────────────────────────────────────────────────────┤
 │  LINT SCORE (deterministic)   5.6 / 10                     │
 │  WEIGHTED AGGREGATE           5.6 / 10  [grade: C]         │
 └────────────────────────────────────────────────────────────┘
 ```
 
-The `—` axes are **eval-only**: static lint cannot grade runtime output shape, error quality, or tool-selection confusion, so the deterministic badge does not claim a verdict on them. Scoring those stochastically uses the dynamic eval harness (`src/eval/`), which is programmatic-only in this version and is not exposed as a CLI flag, even though the table above prints a `(run --eval)` hint. Two eval drivers sit behind the same `Harness` interface:
+The `—` axes are **eval-only**: static lint cannot grade runtime output shape, error quality, or tool-selection confusion, so the deterministic badge does not claim a verdict on them. Scoring those stochastically uses the dynamic eval harness (`src/eval/`), which is programmatic-only in this version and is not exposed as a CLI flag. Two eval drivers sit behind the same `Harness` interface:
 
 - `ClaudeHarness` uses the Anthropic SDK and needs `ANTHROPIC_API_KEY`.
 - `AcpHarness` drives a coding agent over the [Agent Client Protocol](https://agentclientprotocol.com/) (ACP) as the eval driver. Two reference agents are pinned (`claude-agent-acp` and `gemini`); any other ACP agent is a config addition (an `AcpAgentSpec`). Token cost is reported as `null` because ACP does not expose cumulative usage. Design: `docs/adr/ADR-G-acp-harness.md`.

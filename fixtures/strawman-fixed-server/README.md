@@ -26,5 +26,6 @@ Expected: the strawman scores ~5.6/10 (param-strictness F), the fixed server
 The behavioural axes (`output-leanness`, `error-helpfulness`,
 `tool-selection-confusion`) show `—` in both: they are eval-only — static lint
 cannot grade runtime output shape / error quality / tool-selection, so the
-deterministic badge does not claim a verdict on them. Run `scan --eval`
-(needs an `ANTHROPIC_API_KEY`) to score those.
+deterministic badge does not claim a verdict on them. Scoring them needs the
+dynamic eval harness (`src/eval/`), which is programmatic-only; the CLI does
+not run it.
