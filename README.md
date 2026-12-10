@@ -287,7 +287,7 @@ Machine-oriented summary. Humans can skip this section.
 ```yaml
 name: mcp-fit
 npm: mcp-fit
-version: 0.2.0
+version: 0.2.1
 repo: https://github.com/TomCruiseTorpedo/mcp-fit
 license: Apache-2.0
 purpose: Scores MCP servers and A2A Agent Cards for agent-usability with a deterministic lint score, an optional dynamic eval harness, and a fix mode that rewrites tool descriptions and reports a before/after delta.

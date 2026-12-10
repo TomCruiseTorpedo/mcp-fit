@@ -1,6 +1,6 @@
 {
   "name": "mcp-fit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Score MCP servers and A2A Agent Cards for agent-usability: deterministic lint scorecard, optional dynamic eval, and auto-fix of tool descriptions. Includes an SSRF destination guard and an OS sandbox for scanning untrusted servers.",
   "keywords": [
     "mcp",
