@@ -45,7 +45,7 @@ export interface FixDelta {
   scoreDelta: number;
   /**
    * Change in output-leanness axis score (proxy for token-waste reduction).
-   * That axis is eval-only, so this is null without --eval — output-shape
+   * That axis is eval-only, so this is null without eval traces — output-shape
    * quality is a runtime property static lint cannot grade.
    */
   tokenWasteDelta: number | null;
@@ -99,7 +99,7 @@ export function computeDelta(before: LintResult, after: LintResult): FixDelta {
 
   // Token-waste delta = improvement on the output-leanness axis, which is
   // eval-only (a runtime output-shape property static lint cannot grade) → the
-  // deterministic delta is null; --eval measures the real change.
+  // deterministic delta is null; the eval harness measures the real change.
   const olAfter = after.axisScores['output-leanness'].score;
   const olBefore = before.axisScores['output-leanness'].score;
   const tokenWasteDelta = olAfter === null || olBefore === null ? null : olAfter - olBefore;

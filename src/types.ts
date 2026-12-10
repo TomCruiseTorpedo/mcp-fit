@@ -68,7 +68,7 @@ export const AXIS_NAMES: readonly AxisName[] = [
  * here are eval-only: their quality is behavioural (output shape, error
  * helpfulness, tool-selection confusion at runtime) and cannot be graded
  * statically. Eval-only axes are excluded from the deterministic aggregate and
- * carry a null deterministic `score` until `--eval` populates them — so the
+ * carry a null deterministic `score` until the eval harness populates them — so the
  * badge never claims a verdict it did not measure.
  */
 export const DETERMINISTIC_AXES: ReadonlySet<AxisName> = new Set<AxisName>([

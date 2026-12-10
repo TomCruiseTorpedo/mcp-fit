@@ -117,13 +117,13 @@ OPTIONS
                 it the posture is 'none'. Enabling this never ASSERTS
                 containment - the self-test still decides, so a sandbox that
                 silently degrades is reported as 'none' anyway.
-  --live        scan/fix only: run the LLM-driven eval harness, letting a model
-                make tool CALLS against the target.
+  --live        scan only: the opt-in for the LLM-driven eval harness (a model
+                making tool CALLS against the target). The CLI does not run
+                the harness yet, so today --live only makes scan refuse when
+                the containment self-test finds no isolation. fix ignores it.
                 THIS IS NOT AN EXECUTION GATE. A plain scan already spawns the
                 server and runs its MCP initialize handshake, so a malicious
-                server's payload can fire without this flag. --live bounds the
-                ADDITIONAL blast radius of model-driven tool use, and is refused
-                outright when the containment self-test finds no isolation.
+                server's payload can fire without this flag.
 
 EXAMPLES
   # Score a local stdio server
@@ -147,7 +147,8 @@ EXAMPLES
 
 ARTIFACTS
   compat.json        Full MCP scorecard (validates against schemas/compat.schema.json)
-  evals.jsonl        Task traces from the eval harness (empty unless --live)
+  evals.jsonl        Task traces from the eval harness (always empty from the CLI;
+                     the harness is programmatic-only)
   card-compat.json   A2A card scorecard (validates against schemas/card-compat.schema.json)
 
 Axes (lower = agent unfriendly):
@@ -209,7 +210,7 @@ function renderScorecard(scorecard: Scorecard): string {
     const warnCnt = axisScore.findings.filter((f) => f.severity === 'warning').length;
     const findingStr =
       s === null
-        ? 'eval-only (run --eval)'
+        ? 'eval-only'
         : errCnt > 0 || warnCnt > 0
           ? `${errCnt}err ${warnCnt}warn`
           : 'clean';
@@ -263,9 +264,11 @@ interface ParsedArgs {
   /** scan/fix: opt into the OS sandbox (optional dependency; raises the measured posture). */
   sandbox: boolean;
   /**
-   * scan/fix: opt into the LLM-driven eval harness.
+   * scan: the opt-in for the LLM-driven eval harness. The CLI does not run the
+   * harness yet; today the flag only makes scan refuse when containment is
+   * absent (fix ignores it).
    *
-   * Gates the agent making tool CALLS against the target. It does NOT make the
+   * When wired, it gates the agent making tool CALLS against the target. It does NOT make the
    * default execution-free — a plain `scan` already spawns the server process
    * and runs the MCP initialize handshake, so a malicious server's payload can
    * fire without this flag. What `--live` bounds is the ADDITIONAL blast radius
@@ -518,13 +521,13 @@ async function cmdScan(opts: ParsedArgs): Promise<void> {
   }
 
   if (opts.live && containment !== undefined && !containment.contained) {
-    // Refuse loudly. --live hands a model the target's tools; doing that with
-    // measured-absent containment is the combination the whole isolation stack
-    // exists to prevent.
+    // Refuse loudly. --live is the opt-in for handing a model the target's
+    // tools; doing that with measured-absent containment is the combination the
+    // whole isolation stack exists to prevent, so the opt-in alone is refused.
     workspace?.dispose();
     throw new Error(
       'refusing --live: the containment self-test found no isolation in the spawn ' +
-        `context (${containment.detail}). The eval agent would drive an untrusted ` +
+        `context (${containment.detail}). --live opts into letting a model drive an untrusted ` +
         'server with full host filesystem and network reach as this user. Run without ' +
         '--live to score statically, or provide an OS-level sandbox.',
     );
@@ -591,8 +594,8 @@ async function cmdScan(opts: ParsedArgs): Promise<void> {
       `  transcript.jsonl (what the scan observed; canary ${transcript.clean ? 'silent' : 'TRIPPED'})\n`,
     );
     process.stderr.write(
-      `  evals.jsonl   (task traces — empty; --live runs the LLM-driven eval harness.\n` +
-        `                 NOTE: --live gates the agent's tool CALLS, not execution —\n` +
+      `  evals.jsonl   (task traces — empty; the CLI does not run the eval harness.\n` +
+        `                 NOTE: --live is not an execution gate —\n` +
         `                 this scan already spawned the server and ran its handshake)\n`,
     );
   } finally {

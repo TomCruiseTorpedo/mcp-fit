@@ -72,17 +72,17 @@ Expected output (lint only: the deterministic badge scores only the axes static 
 │  Axis                             Score   Grade Findings   │
 ├────────────────────────────────────────────────────────────┤
 │  namespacing                      9  /10  A     0err 1warn │
-│  tool-selection-confusion         —  /10  ·     eval-only (run --eval)│
+│  tool-selection-confusion         —  /10  ·     eval-only  │
 │  param-strictness                 1  /10  F     7err 0warn │
-│  output-leanness                  —  /10  ·     eval-only (run --eval)│
-│  error-helpfulness                —  /10  ·     eval-only (run --eval)│
+│  output-leanness                  —  /10  ·     eval-only  │
+│  error-helpfulness                —  /10  ·     eval-only  │
 ├────────────────────────────────────────────────────────────┤
 │  LINT SCORE (deterministic)   5.6 / 10                     │
 │  WEIGHTED AGGREGATE           5.6 / 10  [grade: C]         │
 └────────────────────────────────────────────────────────────┘
 ```
 
-The `—` axes are **eval-only**: static lint cannot grade runtime output shape, error quality, or tool-selection confusion, so the deterministic badge does not claim a verdict on them. Scoring those stochastically uses the dynamic eval harness (`src/eval/`), which is programmatic-only in this version and is not exposed as a CLI flag, even though the table above prints a `(run --eval)` hint. Two eval drivers sit behind the same `Harness` interface:
+The `—` axes are **eval-only**: static lint cannot grade runtime output shape, error quality, or tool-selection confusion, so the deterministic badge does not claim a verdict on them. Scoring those stochastically uses the dynamic eval harness (`src/eval/`), which is programmatic-only in this version and is not exposed as a CLI flag. Two eval drivers sit behind the same `Harness` interface:
 
 - `ClaudeHarness` uses the Anthropic SDK and needs `ANTHROPIC_API_KEY`.
 - `AcpHarness` drives a coding agent over the [Agent Client Protocol](https://agentclientprotocol.com/) (ACP) as the eval driver. Two reference agents are pinned (`claude-agent-acp` and `gemini`); any other ACP agent is a config addition (an `AcpAgentSpec`). Token cost is reported as `null` because ACP does not expose cumulative usage. Design: `docs/adr/ADR-G-acp-harness.md`.
@@ -179,7 +179,7 @@ With it, credential paths (`~/.ssh`, `~/.aws`, `~/.npmrc`, …) are unreadable t
 Three things worth knowing:
 
 - **Presence is not proof.** A containment probe runs in the same wrapped context the server gets, and the posture reflects what that probe measured. A sandbox that is installed but silently degraded still reports `none`.
-- **`--live`** (the LLM-driven eval harness) is refused outright when containment is absent, so on a machine without the sandbox it will decline rather than hand a model an uncontained server.
+- **`--live`** is the opt-in for the LLM-driven eval harness. The CLI does not run the harness yet, so today `--live` only makes `scan` refuse when containment is absent: on a machine without the sandbox it declines rather than hand a model an uncontained server.
 - **Verified on macOS.** Linux additionally needs `bubblewrap` and `socat` from your package manager; Linux and Windows are not yet verified here. On any platform where the sandbox cannot start, mcp-fit falls back to the default path and says why. It does not pretend.
 
 ### Outbound destinations
@@ -214,7 +214,7 @@ mcp-fit --version
 | `--out <dir>` | `.` | Directory for emitted artifacts |
 | `--sse <url>` | — | SSE transport URL (instead of `-- cmd`) |
 | `--sandbox` | off | `scan`/`fix` only: wrap the scanned server in an OS sandbox through the optional `@anthropic-ai/sandbox-runtime` dependency. Enabling it never asserts containment; the self-test decides |
-| `--live` | off | `scan`/`fix` only: refused outright when the containment self-test finds no isolation (see [Sandboxing](#sandboxing-a-scanned-server---sandbox)) |
+| `--live` | off | `scan` only: the opt-in for the LLM-driven eval harness, which the CLI does not run yet; today it makes `scan` refuse when the containment self-test finds no isolation (see [Sandboxing](#sandboxing-a-scanned-server---sandbox)). `fix` ignores it |
 | `--url <url>` | — | `card` only: fetch a live Agent Card (explicit network opt-in; loopback and private destinations refused, so score a local agent via the file form) |
 | `--verify-keys <jwks.json>` | — | `card` only: verify signatures against a trusted JWKS (`crypto-pinned` tier) |
 | `--verify-jku` | off | `card` only: also fetch the header `jku` JWKS (`crypto-jku` tier; network opt-in) |
