@@ -134,10 +134,12 @@ The signer side ships as a library: `signAgentCard` / `generateCardSigningKeys` 
 canonicalization the verifier applies — the two cannot drift. See
 `docs/adr/ADR-F-a2a-card-scoring.md`.
 
-> **npm note:** the published `mcp-fit` package (0.1.1) predates the A2A card
-> lane, the outbound destination guard and `--sandbox` — `card`, the verify flags,
-> the signing library and those two are on `main` and will ship in 0.2.0. Until
-> then, use the clone-based commands above.
+The signer is importable from the installed package:
+`import { signAgentCard } from 'mcp-fit/dist/a2a/sign.js'`.
+
+> **npm note:** `card`, the verify flags, the signing library, the outbound
+> destination guard and `--sandbox` ship from `mcp-fit` 0.2.0 on npm; 0.1.1
+> predates them.
 
 ### Sandboxing a scanned server (`--sandbox`)
 

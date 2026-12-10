@@ -1,7 +1,7 @@
 {
   "name": "mcp-fit",
   "version": "0.2.0",
-  "description": "MCP server agent-usability scorer \u2014 scores and auto-fixes tool descriptions",
+  "description": "MCP server agent-usability scorer — scores and auto-fixes tool descriptions",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -46,36 +46,39 @@
     "prepare": "npm run build"
   },
   "dependencies": {
-    "@agentclientprotocol/sdk": "^1.1.0",
+    "@agentclientprotocol/sdk": "^1.9.0",
     "@anthropic-ai/sdk": "^0.102.0",
-    "@modelcontextprotocol/sdk": "^1.32.1",
-    "ajv": "^8.17.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ajv": "^8.20.0",
     "canonicalize": "^3.0.0",
-    "jose": "^6.2.3",
-    "zod": "^4.4.3"
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
   },
   "optionalDependencies": {
     "@anthropic-ai/sandbox-runtime": "^0.0.67"
   },
   "devDependencies": {
-    "@types/node": "^20.14.0",
-    "typescript": "^5.5.0",
-    "vitest": "^4.1.11"
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
   },
   "allowScripts": {
     "esbuild@0.21.5": true,
     "fsevents@2.3.3": true
   },
   "overrides": {
-    "hono": "^4.13.7",
-    "@hono/node-server": "^1.19.15",
-    "fast-uri": "^3.1.8",
-    "ip-address": "^10.7.1",
-    "qs": "^6.16.0",
+    "hono": "^4.13.16",
+    "@hono/node-server": "^2.1.6",
+    "fast-uri": "^3.1.9",
+    "ip-address": "^10.7.4",
+    "qs": "^6.16.1",
     "proxy-addr": "^2.0.8",
-    "body-parser": "^2.3.0",
+    "body-parser": "^2.4.0",
     "nanoid": "^3.3.16",
     "postcss": "^8.5.23",
-    "source-map-js": "^1.2.2"
+    "source-map-js": "^1.2.2",
+    "cross-spawn": "^7.1.0",
+    "zod": "^4.6.7",
+    "node-forge": "^1.4.4"
   }
 }
