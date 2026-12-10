@@ -1,16 +1,25 @@
 {
   "name": "mcp-fit",
   "version": "0.2.0",
-  "description": "MCP server agent-usability scorer — scores and auto-fixes tool descriptions",
+  "description": "Score MCP servers and A2A Agent Cards for agent-usability: deterministic lint scorecard, optional dynamic eval, and auto-fix of tool descriptions. Includes an SSRF destination guard and an OS sandbox for scanning untrusted servers.",
   "keywords": [
     "mcp",
     "model-context-protocol",
+    "ai-agents",
     "agent",
     "llm",
     "tool-use",
+    "tool-descriptions",
     "linter",
+    "lint",
     "scorecard",
-    "agent-usability"
+    "agent-usability",
+    "a2a",
+    "agent-card",
+    "agent-client-protocol",
+    "agent-evaluation",
+    "sandbox",
+    "ssrf"
   ],
   "homepage": "https://github.com/TomCruiseTorpedo/mcp-fit#readme",
   "repository": {
